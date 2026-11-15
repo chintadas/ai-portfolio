@@ -1,0 +1,30 @@
+export const siteConfig = {
+  name: "Sailesh Chintada",
+  blogTitle: "Sailesh's Field Notes",
+  handle: "saileshchintada",
+  role: "Software Engineer & AI Systems Builder",
+  tagline:
+    "Building reliable AI-native software, agent workflows, and developer tools.",
+  bio: "I'm a software engineer exploring how foundation models reshape systems architecture, developer workflows, and product engineering. I write about evals, agent reliability, and shipping pragmatic AI.",
+  location: "San Francisco, CA",
+  email: "hello@example.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://example.com",
+  social: {
+    github: "https://github.com/yourusername",
+    x: "https://x.com/yourusername",
+    linkedin: "https://linkedin.com/in/yourusername",
+  },
+  about: {
+    philosophy: [
+      "Treat prompts, tool definitions, and context pipelines as first-class code—versioned, tested, and evaluated.",
+      "Prefer deterministic scaffolding around probabilistic models. Good software engineering still wins.",
+      "Measure what matters: task completion, latency budgets, and failure modes before chasing benchmarks.",
+    ],
+    focusAreas: [
+      "Agentic workflows & tool-use reliability",
+      "Automated evaluation harnesses & regression testing",
+      "Low-latency inference & hybrid local/cloud architectures",
+      "Developer tooling & human-in-the-loop UX",
+    ],
+  },
+} as const;

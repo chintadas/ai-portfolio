@@ -1,0 +1,30 @@
+---
+title: "ToolGate: Policy-Enforced MCP & Agent Tool Router"
+summary: "A capability-based proxy sitting between LLM agents and local/remote tools, enforcing human-in-the-loop approvals, rate limits, and audit logs."
+date: "2026-08-29"
+tags: ["LLM Infra", "Security", "Agents"]
+featured: true
+status: "Shipped"
+githubUrl: "https://github.com/yourusername/toolgate"
+---
+
+## Motivation
+
+Giving coding and ops agents access to shell commands, databases, and SaaS APIs is powerful—but coarse-grained API keys create an all-or-nothing blast radius. ToolGate introduces least-privilege, per-tool policies.
+
+## How It Works
+
+Every tool call passes through a lightweight policy engine before execution:
+
+| Tool Pattern | Default Policy | Escalation |
+| :--- | :--- | :--- |
+| `fs.read_*` | Allow (workspace only) | Deny outside root |
+| `git.status`, `git.diff` | Allow | None |
+| `db.query` | Allow (`SELECT` only) | Require approval for writes |
+| `deploy.*` | Require approval | Slack / CLI confirmation |
+
+## Implementation Notes
+
+- Built with a zero-dependency policy evaluator (~4ms overhead per call).
+- Emits structured JSONL audit trails so every agent action is attributable to a session and prompt hash.
+- Supports dry-run mode for testing new agent workflows safely against production schemas.

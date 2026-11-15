@@ -1,0 +1,23 @@
+---
+title: "Evals Are the New Integration Tests"
+summary: "Moving past 'vibes-based' prompt iteration toward lightweight, fast evaluation suites that engineers actually run."
+date: "2026-09-14"
+tags: ["Evals", "Engineering Culture"]
+published: true
+---
+
+Every team building with LLMs eventually hits the same wall: you fix one edge case in a system prompt, and two weeks later you discover it silently broke three other workflows.
+
+Without an evaluation suite, prompt engineering is just editing production code without tests.
+
+## Three Tiers of Evals
+
+You don't need a massive ML platform to get started. Three lightweight tiers cover most product teams:
+
+1. **Deterministic smoke evals (run on every PR)**: 15–30 fast cases checking JSON schema validity, tool selection, and refusal boundaries.
+2. **LLM-as-judge rubrics (run nightly)**: Graded against explicit binary criteria (*"Did the response cite a file that wasn't read?"*) rather than vague 1–5 scores.
+3. **Production failure mining**: Every user thumbs-down or retry loop becomes a new fixture in the regression suite.
+
+## Keep Them Fast
+
+If your eval suite takes 20 minutes and costs \$15 per run, engineers will skip it. Mock slow external tools, cache unchanged model calls, and keep the PR-blocking suite under 60 seconds.
