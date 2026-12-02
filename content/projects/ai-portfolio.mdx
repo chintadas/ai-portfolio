@@ -1,0 +1,26 @@
+---
+title: "Sailesh's Field Notes & AI Portfolio"
+summary: "A minimal, MDX-powered portfolio and engineering log built with Next.js, TypeScript, and Tailwind CSS to document AI systems, tools, and field notes."
+date: "2026-11-25"
+tags: ["Next.js", "MDX", "TypeScript"]
+featured: true
+status: "Live"
+---
+
+## Overview
+
+I built this site as a clean, durable home for shipping notes, architecture write-ups, and AI engineering projects. Everything is authored as plain MDX files in Git so publishing a new project or essay is as simple as committing a file.
+
+## Architecture
+
+- **File-based MDX content**: Projects live under `content/projects/` and essays under `content/writing/`, parsed with `gray-matter` and rendered via `next-mdx-remote` with `remark-gfm` and `rehype-pretty-code`.
+- **Static generation & syndication**: Dynamic `[slug]` routes pre-render at build time via `generateStaticParams`, alongside an auto-generated `/rss.xml` feed and `/sitemap.xml`.
+- **Focused reading experience**: Light/dark theme support, tag filtering, and reading-time estimates with minimal visual clutter.
+
+<Callout title="Design Principle">
+Keep the publishing stack simple and deterministic so the focus stays on building systems and writing clearly about what actually worked.
+</Callout>
+
+## What's Next
+
+As I build and ship new agent workflows, evaluation harnesses, and developer tools, each project will live here with a dedicated case study covering architecture, trade-offs, and lessons learned.

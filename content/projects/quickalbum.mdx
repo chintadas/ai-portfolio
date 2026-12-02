@@ -1,0 +1,38 @@
+---
+title: "QuickAlbum: 5x Faster iOS Photo Categorization"
+summary: "A custom iOS app for drag-and-drop photo grouping with automatic duplicate-safe album naming and incremental library caching—cutting daily product categorization time by 5x."
+date: "2026-12-02"
+tags: ["iOS", "AI Workflow", "Productivity"]
+featured: true
+status: "Shipped"
+---
+
+## The Problem
+
+For an online clothing business, categorizing product photos is a critical first step because inventory can only be posted after it's properly organized. Typically, photos must be tagged with an item name or a date-based identifier (e.g., *MM.DD.01*, *MM.DD.02*).
+
+On iOS, doing this through the native Photos app is surprisingly tedious: you must select photos, open the context menu, tap "Add to Album," manually type the album name, and confirm. You also have to constantly remember existing album names to avoid accidental overwrites or duplicate merges. Organizing photos for just 10 items can easily sink 5 to 10 minutes of manual effort.
+
+## The Solution
+
+To streamline this workflow, I built **QuickAlbum**—a custom iOS application designed for fast photo grouping. Users select photos belonging to a single item and drag them into a placeholder album that automatically handles naming to prevent duplicates.
+
+## Development & Iteration Journey
+
+- **Clarifying Specifications (Nov 22, 2026):** I kicked off the project by defining the core intent and using an AI prompt-interviewing technique ("grill-me") to uncover hidden edge cases. Walking through 17 distinct decision points produced a detailed implementation spec.
+- **Initial Prototype (Nov 23, 2026):** Building the app and test suite took under 30 minutes, enabling rapid deployment to an Xcode simulator.
+- **UI Tweaks:** Early simulator testing revealed a layout bug where the album pane covered the photo selection view. Feeding a screenshot back to the AI assistant resolved the interface overlay almost immediately.
+- **Real-Device Testing & Performance Bottleneck:** When deployed to a physical iPhone, selecting photos worked initially, but subsequent additions froze the UI. Rapidly tapping "Add to Album" queued repeated background calls, creating multiple duplicate albums once the UI finally unhung after a minute.
+- **Debugging & Optimization:** I added targeted debug logs for timing analysis. The Xcode logs revealed that re-indexing a large photo library after every single addition took 25 seconds. Switching to a cached photo list that only fetches incremental updates eliminated the bottleneck.
+
+## Results & Impact
+
+With the caching fix in place, interaction became buttery smooth. Creating **21 albums took just 2 minutes**—a task that previously took 10 minutes in the stock iOS Photos app.
+
+<Callout title="Key Result">
+Replacing 25-second full library re-indexing with incremental cached updates delivered a **5x productivity gain**—cutting 21-album categorization from 10 minutes down to 2 minutes in daily use.
+</Callout>
+
+## Future Improvements
+
+- Filter initial photo loading to only display images captured within the last 2 months for faster initial startup times.

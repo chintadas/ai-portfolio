@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date("2026-11-14"),
+    lastModified: new Date("2026-12-02"),
   }));
 
   const projectRoutes: MetadataRoute.Sitemap = getAllProjects().map((p) => ({

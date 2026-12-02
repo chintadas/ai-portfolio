@@ -8,7 +8,7 @@ export const siteConfig = {
   bio: "I'm a software engineer exploring how foundation models reshape systems architecture, developer workflows, and product engineering. I write about evals, agent reliability, and shipping pragmatic AI.",
   location: "San Francisco, CA",
   email: "hello@example.com",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://example.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://saileshchintada.com",
   social: {
     github: "https://github.com/yourusername",
     x: "https://x.com/yourusername",
