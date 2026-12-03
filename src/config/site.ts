@@ -7,12 +7,12 @@ export const siteConfig = {
     "Building reliable AI-native software, agent workflows, and developer tools.",
   bio: "I'm a software engineer exploring how foundation models reshape systems architecture, developer workflows, and product engineering. I write about evals, agent reliability, and shipping pragmatic AI.",
   location: "San Francisco, CA",
-  email: "hello@example.com",
+  email: "sailesh.chintada@gmail.com",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://saileshchintada.com",
   social: {
-    github: "https://github.com/yourusername",
-    x: "https://x.com/yourusername",
-    linkedin: "https://linkedin.com/in/yourusername",
+    github: "https://github.com/chintadas",
+    x: "https://x.com/SaileshChintada",
+    linkedin: "https://linkedin.com/in/sailesh_chintada",
   },
   about: {
     philosophy: [
