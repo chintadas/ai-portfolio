@@ -1,0 +1,29 @@
+---
+title: "What Comes After the Code Bottleneck?"
+summary: "As AI agents automate coding, reviews, and audits, the software bottleneck shifts from creation to validation—requiring usefulness metrics and strict experimentation frameworks."
+date: "2026-12-04"
+tags: ["AI Engineering", "Experimentation", "Product Strategy"]
+published: true
+---
+
+Code is no longer the bottleneck. In fact, even code review and cybersecurity audits are rapidly being automated by AI agents. This begs the question: *What is the next bottleneck we will face?*
+
+Could it be defining requirements or deciding which features to build? AI is already streamlining feature specifications. Could it be prioritization? Maybe, but if a product manager can generate ten feature proposals in minutes and the cost of building them drops to near zero, why not build all ten?
+
+## Measuring Usefulness Before Building
+
+While building every feature is technically feasible, doing so creates product bloat. Features that users do not need are wasteful at best and actively confusing at worst, diminishing the overall value of your product.
+
+To navigate this, we must rigorously measure a feature's usefulness before committing to it:
+
+- **Design the Metric First:** Before writing code for a feature, leverage AI to define a metric that directly reflects its success and user value.
+- **Run Experiments:** Deploy the feature behind a feature flag or controlled experiment. Compare key metrics between the experiment and control groups to test your hypothesis.
+- **Iterate or Prune:** If the hypothesis is unsupported, turn off the experiment and clean up the code. If results are inconclusive, refine the hypothesis and run a new test. Only launch globally once the value is proven.
+
+Ultimately, the core bottleneck in software development is shifting from *creation* to *validation*—defining meaningful usefulness metrics and gathering rapid feedback through experiment loops.
+
+## The Imperative of Experimentation Frameworks
+
+To make rapid validation scalable, a robust experiment framework is no longer optional—it is a core pillar of the AI-era software development lifecycle.
+
+Every new feature should originate as an experiment. Design code to be strictly isolated so failed experiments can be safely removed without residual tech debt. For instance, tagging all feature code with a unique experiment ID allows the framework to track, measure, and safely purge unused code paths seamlessly.
